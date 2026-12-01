@@ -17,12 +17,12 @@ type Organization struct {
 	Login string `json:"login"`
 }
 
-func (r Repository) GetClonePath(ghqRoot string) (string, error) {
-	return filepath.Join(ghqRoot, r.Host, r.OrgName, r.Name), nil
+func (r Repository) GetClonePath(root string) (string, error) {
+	return filepath.Join(root, r.Name), nil
 }
 
-func (r Repository) GetGitURL() string {
-	return fmt.Sprintf("git@%s:%s/%s", r.Host, r.OrgName, r.Name)
+func (r Repository) GetRepoSpecifier() string {
+	return fmt.Sprintf("%s/%s/%s", r.Host, r.OrgName, r.Name)
 }
 
 func (r Repository) FormattedLine() string {

@@ -21,9 +21,9 @@ import (
 	"github.com/briandowns/spinner"
 )
 
-func checkCloneStatus(repos []models.Repository, ghqRoot string) []models.Repository {
+func checkCloneStatus(repos []models.Repository, cloneRoot string) []models.Repository {
 	for i, repo := range repos {
-		path, _ := repo.GetClonePath(ghqRoot)
+		path, _ := repo.GetClonePath(cloneRoot)
 		if _, err := os.Stat(path); err == nil {
 			repos[i].Cloned = true
 		}
@@ -161,9 +161,9 @@ func run(ctx context.Context, args []string) error {
 		return err
 	}
 
-	ghqRoot, err := cmd.GetGhqRoot(ctx)
+	cloneRoot, err := cmd.GetCloneRoot()
 	if err != nil {
-		return fmt.Errorf("failed to get ghq root: %w", err)
+		return fmt.Errorf("failed to get clone root: %w", err)
 	}
 
 	if len(args) == 2 && args[1] == cmdClear {
@@ -222,17 +222,10 @@ func run(ctx context.Context, args []string) error {
 		allRepos = append(allRepos, repos.Repositories()...)
 	}
 
-	// Add local repositories from ghq
-	ghqRepos, err := cmd.FetchGHQRepositories(ctx)
-	if err != nil {
-		return fmt.Errorf("failed to fetch ghq repositories: %w", err)
-	}
-	allRepos = append(allRepos, ghqRepos...)
-
 	// Remove duplicates
 	allRepos = deduplicateRepositories(allRepos)
 
-	allRepos = checkCloneStatus(allRepos, ghqRoot)
+	allRepos = checkCloneStatus(allRepos, cloneRoot)
 
 	selected, err := cmd.Select(ctx, allRepos)
 	if err != nil {
@@ -242,19 +235,20 @@ func run(ctx context.Context, args []string) error {
 		return fmt.Errorf("error selecting repository: %w", err)
 	}
 
+	clonePath, err := selected.GetClonePath(cloneRoot)
+	if err != nil {
+		return fmt.Errorf("failed to get repository path: %w", err)
+	}
+
 	if !selected.Cloned {
 		err := loading(
 			fmt.Sprintf("Cloning %s/%s...", selected.OrgName, selected.Name),
 			func() error {
-				return cmd.CloneRepository(ctx, selected.GetGitURL())
+				return cmd.CloneRepository(ctx, selected.GetRepoSpecifier(), clonePath)
 			})
 		if err != nil {
 			return fmt.Errorf("failed to clone repository: %w", err)
 		}
-	}
-	clonePath, err := selected.GetClonePath(ghqRoot)
-	if err != nil {
-		return fmt.Errorf("failed to get repository path: %w", err)
 	}
 
 	fmt.Println(clonePath)
