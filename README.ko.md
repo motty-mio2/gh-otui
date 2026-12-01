@@ -7,7 +7,7 @@ gh-otui = gh + org + tui
 ![otui](https://github.com/user-attachments/assets/0c7626eb-c639-4f4c-86e1-b4ba6dab5bec)  
 (애니메이션으로 표시된 리포지토리는 모두 제가 속한 조직의 공개 리포지토리입니다)
 
-gh-otui는 gh와 ghq, 퍼지 파인더(peco, fzf)를 결합한 CLI 도구입니다.  
+gh-otui는 gh와 ghq, 내장 퍼지 파인더를 결합한 CLI 도구입니다.  
 조직이나 자신의 리포지토리를 퍼지 파인더의 방식을 사용하여 가로질러 검색 및 열람하며, ghq로 클론할 수 있습니다. 특히 여러 리포지토리를 가로질러 개발하는 경우, 리포지토리 이름만 알고 있으면 CLI만으로 클론을 완료할 수 있어 편리합니다.
 
 ## 기능
@@ -21,8 +21,6 @@ gh-otui는 gh와 ghq, 퍼지 파인더(peco, fzf)를 결합한 CLI 도구입니�
 
 - [GitHub CLI](https://cli.github.com/) (gh)
 - [ghq](https://github.com/x-motemen/ghq)
-- [peco](https://github.com/peco/peco)
-  - 또는 [fzf](https://github.com/junegunn/fzf). 환경변수 `GH_OTUI_SELECTOR`를 `fzf`로 설정하면 fzf를 사용할 수 있습니다. 환경변수 지정이 없는 경우, peco와 fzf가 설치된 경우에는 설치된 도구 중 peco가 우선적으로 사용됩니다.
   
 ## 설치
 

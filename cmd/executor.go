@@ -2,11 +2,13 @@ package cmd
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"os"
 	"os/exec"
 	"strings"
 
+	"github.com/ktr0731/go-fuzzyfinder"
 	"github.com/n3xem/gh-otui/models"
 )
 
@@ -42,59 +44,39 @@ func CheckRequiredCommands() error {
 			return fmt.Errorf("%s command not found", cmd)
 		}
 	}
-
-	// Check for peco or fzf
-	if _, err := exec.LookPath("peco"); err != nil {
-		if _, err := exec.LookPath("fzf"); err != nil {
-			return fmt.Errorf("neither peco nor fzf command found")
-		}
-	}
 	return nil
 }
 
-func RunSelector(ctx context.Context, lines []string) (string, error) {
-	selector := os.Getenv("GH_OTUI_SELECTOR")
-	if selector == "" {
-		if _, err := exec.LookPath("peco"); err == nil {
-			selector = "peco"
-		} else if _, err := exec.LookPath("fzf"); err == nil {
-			selector = "fzf"
-		} else {
-			return "", fmt.Errorf("neither peco nor fzf command found")
-		}
-	}
-
-	cmd := execCommandContext(ctx, selector)
-	cmd.Stdin = strings.NewReader(strings.Join(lines, "\n"))
-	cmd.Stderr = os.Stderr
-	out, err := cmd.Output()
-	if err != nil {
-		return "", err
-	}
-	return strings.TrimSpace(string(out)), nil
-}
+type finderFunc func(repos []models.Repository) (int, error)
 
 func Select(ctx context.Context, repos []models.Repository) (*models.Repository, error) {
-	var lines []string
-	for _, repo := range repos {
-		lines = append(lines, repo.FormattedLine())
+	return selectWithFinder(ctx, repos, func(items []models.Repository) (int, error) {
+		return fuzzyfinder.Find(
+			items,
+			func(i int) string {
+				return items[i].FormattedLine()
+			},
+		)
+	})
+}
+
+func selectWithFinder(ctx context.Context, repos []models.Repository, find finderFunc) (*models.Repository, error) {
+	if err := ctx.Err(); err != nil {
+		return nil, err
 	}
 
-	selected, err := RunSelector(ctx, lines)
+	idx, err := find(repos)
 	if err != nil {
+		if errors.Is(err, fuzzyfinder.ErrAbort) {
+			return nil, ErrRepositoryNotSelected
+		}
 		return nil, fmt.Errorf("failed to run selector: %w", err)
 	}
-
-	if selected == "" {
-		return nil, ErrRepositoryNotSelected
+	if idx < 0 || idx >= len(repos) {
+		return nil, fmt.Errorf("selected repository index out of range: %d", idx)
 	}
 
-	for _, repo := range repos {
-		if strings.Contains(repo.FormattedLine(), selected) {
-			return &repo, nil
-		}
-	}
-	return nil, fmt.Errorf("selected repository not found")
+	return &repos[idx], nil
 }
 
 var ErrRepositoryNotSelected = fmt.Errorf("repository not selected")

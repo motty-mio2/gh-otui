@@ -7,7 +7,7 @@ gh-otui = gh + org + tui
 ![otui](https://github.com/user-attachments/assets/0c7626eb-c639-4f4c-86e1-b4ba6dab5bec)
 (Les dépôts affichés en GIF sont tous publics de l'organisation à laquelle j'appartiens.)
 
-gh-otui est un outil CLI qui combine gh, ghq et un fuzzy finder (peco, fzf).  
+gh-otui est un outil CLI qui combine gh, ghq et un fuzzy finder intégré.  
 Il permet de rechercher et de naviguer à travers les organisations et ses propres dépôts en utilisant le mécanisme de fuzzy finder, et de cloner via ghq. C'est particulièrement pratique si vous développez sur plusieurs dépôts, car tant que vous connaissez le nom du dépôt, vous pouvez cloner entièrement via la CLI.
 
 ## Fonctionnalités
@@ -21,8 +21,6 @@ Il permet de rechercher et de naviguer à travers les organisations et ses propr
 
 - [GitHub CLI](https://cli.github.com/) (gh)
 - [ghq](https://github.com/x-motemen/ghq)
-- [peco](https://github.com/peco/peco)
-  - Ou [fzf](https://github.com/junegunn/fzf). En définissant la variable d'environnement `GH_OTUI_SELECTOR` à `fzf`, vous pouvez utiliser fzf. En l'absence de cette spécification de variable, l'outil installé entre peco et fzf sera utilisé. Si les deux sont installés, peco a la priorité.
 
 ## Installation
 

@@ -7,7 +7,7 @@ gh-otui = gh + org + tui
 ![otui](https://github.com/user-attachments/assets/0c7626eb-c639-4f4c-86e1-b4ba6dab5bec)
 (Los repositorios mostrados en el GIF son todos públicos de la organización a la que pertenezco)
 
-gh-otui es una herramienta de línea de comandos (CLI) que combina gh, ghq y un buscador difuso (peco, fzf).  
+gh-otui es una herramienta de línea de comandos (CLI) que combina gh, ghq y un buscador difuso integrado.  
 Permite buscar y navegar a través de las organizaciones y repositorios propios utilizando el sistema de buscador difuso, y clonar con ghq. Especialmente útil cuando desarrollas a través de múltiples repositorios, ya que si conoces el nombre del repositorio, puedes completar el clonado solo con la CLI.
 
 ## Funcionalidades
@@ -21,8 +21,6 @@ Permite buscar y navegar a través de las organizaciones y repositorios propios 
 
 - [GitHub CLI](https://cli.github.com/) (gh)
 - [ghq](https://github.com/x-motemen/ghq)
-- [peco](https://github.com/peco/peco)
-  - O [fzf](https://github.com/junegunn/fzf). Puedes usar fzf configurando la variable de entorno `GH_OTUI_SELECTOR` a `fzf`. Si no hay especificación de variable de entorno, se utilizará la que tenga instalada entre peco y fzf. Si ambas están instaladas, se dará prioridad a peco.
   
 ## Instalación
 
