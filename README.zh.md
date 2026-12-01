@@ -7,7 +7,7 @@ gh-otui = gh + org + tui
 ![otui](https://github.com/user-attachments/assets/0c7626eb-c639-4f4c-86e1-b4ba6dab5bec)
 （所显示的GIF库都是我所属组织的公共库）
 
-gh-otui 是一个将 gh 和 ghq、模糊查找器（peco, fzf）结合在一起的 CLI 工具。  
+gh-otui 是一个将 gh、ghq 和内置模糊查找器结合在一起的 CLI 工具。  
 可以利用模糊查找器的机制横向搜索和浏览组织或自己的库，并使用 ghq 进行克隆。特别是在横跨多个库进行开发时，只要知道库名，就能通过 CLI 完成克隆，十分方便。
 
 ## 功能
@@ -21,8 +21,6 @@ gh-otui 是一个将 gh 和 ghq、模糊查找器（peco, fzf）结合在一起�
 
 - [GitHub CLI](https://cli.github.com/) (gh)
 - [ghq](https://github.com/x-motemen/ghq)
-- [peco](https://github.com/peco/peco)
-  - 或者 [fzf](https://github.com/junegunn/fzf)。通过将环境变量 `GH_OTUI_SELECTOR` 设置为 `fzf` 以使用 fzf。如果没有指定环境变量，则使用安装了 peco 和 fzf 的工具。如果两者都已安装，优先使用 peco。
   
 ## 安装
 
