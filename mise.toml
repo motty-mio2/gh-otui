@@ -1,0 +1,11 @@
+min_version = "2026.10.17"
+
+[settings]
+lockfile = true
+
+[tools]
+go = "1.27.4"
+
+[tasks.go_audit]
+run = ["go run golang.org/x/vuln/cmd/govulncheck@latest ./..."]
+
