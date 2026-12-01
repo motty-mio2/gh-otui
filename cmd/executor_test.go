@@ -3,6 +3,7 @@ package cmd
 import (
 	"context"
 	"errors"
+	"os"
 	"testing"
 
 	"github.com/ktr0731/go-fuzzyfinder"
@@ -69,6 +70,37 @@ func TestSelectWithFinder(t *testing.T) {
 		})
 		if err == nil {
 			t.Fatal("expected error for out of range index")
+		}
+	})
+}
+
+func TestGetCloneRoot(t *testing.T) {
+	t.Run("uses GH_OTUI_ROOT when set", func(t *testing.T) {
+		t.Setenv("GH_OTUI_ROOT", "/custom/root")
+
+		got, err := GetCloneRoot()
+		if err != nil {
+			t.Fatalf("unexpected error: %v", err)
+		}
+		if got != "/custom/root" {
+			t.Errorf("GetCloneRoot() = %q, want %q", got, "/custom/root")
+		}
+	})
+
+	t.Run("falls back to current working directory", func(t *testing.T) {
+		t.Setenv("GH_OTUI_ROOT", "")
+
+		cwd, err := os.Getwd()
+		if err != nil {
+			t.Fatalf("failed to get cwd: %v", err)
+		}
+
+		got, err := GetCloneRoot()
+		if err != nil {
+			t.Fatalf("unexpected error: %v", err)
+		}
+		if got != cwd {
+			t.Errorf("GetCloneRoot() = %q, want %q", got, cwd)
 		}
 	})
 }
