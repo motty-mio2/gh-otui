@@ -6,7 +6,7 @@ toolchain go1.24.1
 
 require (
 	github.com/briandowns/spinner v1.23.2
-	github.com/cli/go-gh/v2 v2.12.0
+	github.com/cli/go-gh/v2 v2.12.1
 	github.com/ktr0731/go-fuzzyfinder v0.9.0
 	github.com/sourcegraph/conc v0.3.0
 )
